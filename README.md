@@ -1,20 +1,40 @@
-# Salman Ahmad
+<img width="100%" src="./assets/summit.svg" alt="Salman Ahmad — Full-stack developer in Calgary, Alberta">
 
-Full-stack developer in Calgary, Alberta. I run [AHMXD Technologies](https://ahmxdtechnologies.ca/), where I build web applications for clients. I also run a Linux home lab and document the failures I learn from.
+<p align="center">
+  <a href="https://portfolio.ahmxd.net/"><strong>Portfolio ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://ahmxdtechnologies.ca/"><strong>AHMXD Technologies ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/salman-ahmad-6788811b6/"><strong>LinkedIn ↗</strong></a>
+</p>
 
-[Portfolio & engineering notes](https://portfolio.ahmxd.net/) · [LinkedIn](https://www.linkedin.com/in/salman-ahmad-6788811b6/)
+I build software for the people who use it every day. For Inter-Freight Auto Sales, that meant giving staff a way to list cars themselves. For a gaming community, it meant helping players decide **when to join a server**.
 
-## Selected work
+### Selected work
 
-**[Nitor](https://github.com/InfamousMorningstar/Nitor) · TypeScript, PostgreSQL, Supabase**  
-A habit tracker with a database design that keeps each user’s records separate. I used a composite foreign key so a log can only refer to a habit owned by the same user. The repository includes a script to verify that isolation.
+**[CDN DayZ](https://www.cdndayz.com/)** &nbsp; · &nbsp; Next.js / TypeScript  
+I combined live player counts with historical trends and six-hour forecasts so players can compare servers before joining. [Explore the code →](https://github.com/InfamousMorningstar/CDNdayz)
 
-**[CDN DayZ](https://www.cdndayz.com/) · Next.js, TypeScript**  
-I built a dashboard that helps players decide where and when to join. It combines live server status with historical population trends, forecasts and the mods required to connect.
+**[Nitor](https://github.com/InfamousMorningstar/Nitor)** &nbsp; · &nbsp; TypeScript / PostgreSQL / Supabase  
+A habit tracker with a database rule that prevents a log from pointing to another person’s habit. I used a composite foreign key and wrote a [test for account isolation](https://github.com/InfamousMorningstar/Nitor/blob/main/scripts/verify-rls.ts).
 
-**[Inter-Freight Auto Sales](https://portfolio.ahmxd.net/) · Next.js, Supabase**  
-I built a public vehicle catalogue and an admin portal so dealership staff can manage inventory without editing the website’s code.
+**[Safe Haven](https://github.com/InfamousMorningstar/SafeHaven)** &nbsp; · &nbsp; Android / Offline storage  
+An animal shelter’s front desk can collect signatures without Wi-Fi. The kiosk saves each waiver as a PDF on the tablet, then clears the form for the next visitor.
 
-## From the home lab
+### Where did 8 GB go?
 
-I’m building **LEDGER** to trace network traffic across Docker services. During a 72-hour test, the download totals from two sources differed by 8 GB. The missing bytes matched the data 13 new transfers had already downloaded before the first poll. That finding changed how I account for new transfers between samples.
+While building **LEDGER** for my [ARCTURUS home lab](https://github.com/InfamousMorningstar/project-arcturus), I found a gap between two download counters during a 72-hour test.
+
+<details>
+<summary><strong>See how I traced all 8,043,383,822 bytes</strong></summary>
+
+The session counter tracked every byte from the start. My per-transfer calculation measured changes between polls. What if a transfer started between polls?
+
+| Measurement | Bytes |
+| --- | ---: |
+| Session downloads | 52,230,347,746 |
+| Sum of per-transfer changes | 44,186,963,924 |
+| **Difference** | **8,043,383,822** |
+| First readings for 13 new transfers | 8,043,383,822 |
+
+Those 13 transfers had already downloaded data by the time I first saw them. I’d treated each first reading as a baseline, which left those bytes out of the total. That explained the entire download gap in this test.
+
+</details>
